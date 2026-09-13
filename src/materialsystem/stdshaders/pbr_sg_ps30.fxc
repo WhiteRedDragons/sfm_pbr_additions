@@ -19,4 +19,4 @@
 // This Shader has a Diffuse and Specular Texture
 #define SPECULARGLOSSINESS 1
 
-#include "pbr_main.h"
+#include "pbr_main_ps.h"

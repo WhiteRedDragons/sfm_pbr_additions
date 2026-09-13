@@ -1,6 +1,6 @@
 #pragma once
 #include "shaderlib/cshader.h"
-class pbr_vs30_Static_Index
+class pbr_mrao_vs30_Static_Index
 {
 	unsigned int m_nPROJTEX : 2;
 	unsigned int m_nWRINKLEMAPS : 2;
@@ -38,7 +38,7 @@ public:
 #endif	// _DEBUG
 	}
 
-	pbr_vs30_Static_Index(  )
+	pbr_mrao_vs30_Static_Index(  )
 	{
 		m_nPROJTEX = 0;
 		m_nWRINKLEMAPS = 0;
@@ -57,10 +57,10 @@ public:
 	}
 };
 
-#define shaderStaticTest_pbr_vs30 vsh_forgot_to_set_static_PROJTEX + vsh_forgot_to_set_static_WRINKLEMAPS + vsh_forgot_to_set_static_WORLD_NORMAL
+#define shaderStaticTest_pbr_mrao_vs30 vsh_forgot_to_set_static_PROJTEX + vsh_forgot_to_set_static_WRINKLEMAPS + vsh_forgot_to_set_static_WORLD_NORMAL
 
 
-class pbr_vs30_Dynamic_Index
+class pbr_mrao_vs30_Dynamic_Index
 {
 	unsigned int m_nCOMPRESSION : 2;
 	unsigned int m_nSKINNING : 2;
@@ -87,7 +87,7 @@ public:
 #endif	// _DEBUG
 	}
 
-	pbr_vs30_Dynamic_Index(  )
+	pbr_mrao_vs30_Dynamic_Index(  )
 	{
 		m_nCOMPRESSION = 0;
 		m_nSKINNING = 0;
@@ -104,5 +104,5 @@ public:
 	}
 };
 
-#define shaderDynamicTest_pbr_vs30 vsh_forgot_to_set_dynamic_COMPRESSION + vsh_forgot_to_set_dynamic_SKINNING
+#define shaderDynamicTest_pbr_mrao_vs30 vsh_forgot_to_set_dynamic_COMPRESSION + vsh_forgot_to_set_dynamic_SKINNING
 

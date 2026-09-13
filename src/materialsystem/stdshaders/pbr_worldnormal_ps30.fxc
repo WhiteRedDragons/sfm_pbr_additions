@@ -15,4 +15,4 @@
 
 #define WORLD_NORMAL 1
 
-#include "pbr_main.h"
+#include "pbr_main_ps.h"

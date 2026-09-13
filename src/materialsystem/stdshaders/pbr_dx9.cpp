@@ -14,9 +14,10 @@
 #include "Shadersource/Renderpasses/EmissiveBlend.h"
 
 // Includes for PS30
-#include "pbr_vs30.inc"
+#include "pbr_mrao_vs30.inc"
 #include "pbr_mrao_ps30.inc"
 #include "pbr_mrao_projtex_ps30.inc"
+#include "pbr_sg_vs30.inc"
 #include "pbr_sg_ps30.inc"
 #include "pbr_sg_projtex_ps30.inc"
 #include "pbr_worldnormal_ps30.inc"
@@ -472,11 +473,22 @@ BEGIN_VS_SHADER(PBR_Model_SD, "PBR shader")
 			//==========================================================================//
 
 			// Setting up static vertex shader
-			DECLARE_STATIC_VERTEX_SHADER(pbr_vs30);
-			SET_STATIC_VERTEX_SHADER_COMBO(PROJTEX, bProjTex); // Don't want to compute Lighting
-			SET_STATIC_VERTEX_SHADER_COMBO(WORLD_NORMAL, false); // Not SSAO Normal Pass
-			SET_STATIC_VERTEX_SHADER_COMBO(WRINKLEMAPS, bWrinkleMapping);
-			SET_STATIC_VERTEX_SHADER(pbr_vs30);
+			if (bSpecularGlossiness)
+			{
+				DECLARE_STATIC_VERTEX_SHADER(pbr_sg_vs30);
+				SET_STATIC_VERTEX_SHADER_COMBO(PROJTEX, bProjTex); // Don't want to compute Lighting
+				SET_STATIC_VERTEX_SHADER_COMBO(WORLD_NORMAL, false); // Not SSAO Normal Pass
+				SET_STATIC_VERTEX_SHADER_COMBO(WRINKLEMAPS, bWrinkleMapping);
+				SET_STATIC_VERTEX_SHADER(pbr_sg_vs30);
+			}
+			else
+			{
+				DECLARE_STATIC_VERTEX_SHADER(pbr_mrao_vs30);
+				SET_STATIC_VERTEX_SHADER_COMBO(PROJTEX, bProjTex); // Don't want to compute Lighting
+				SET_STATIC_VERTEX_SHADER_COMBO(WORLD_NORMAL, false); // Not SSAO Normal Pass
+				SET_STATIC_VERTEX_SHADER_COMBO(WRINKLEMAPS, bWrinkleMapping);
+				SET_STATIC_VERTEX_SHADER(pbr_mrao_vs30);
+			}
 
 			if(bProjTex)
 			{
@@ -779,10 +791,20 @@ BEGIN_VS_SHADER(PBR_Model_SD, "PBR shader")
 			//==========================================================================//
 
 			// Setting up dynamic vertex shader
-			DECLARE_DYNAMIC_VERTEX_SHADER(pbr_vs30);
-			SET_DYNAMIC_VERTEX_SHADER_COMBO(SKINNING, HasSkinning());
-			SET_DYNAMIC_VERTEX_SHADER_COMBO(COMPRESSION, HasVertexCompression());
-			SET_DYNAMIC_VERTEX_SHADER(pbr_vs30);
+			if (bSpecularGlossiness)
+			{
+				DECLARE_DYNAMIC_VERTEX_SHADER(pbr_sg_vs30);
+				SET_DYNAMIC_VERTEX_SHADER_COMBO(SKINNING, HasSkinning());
+				SET_DYNAMIC_VERTEX_SHADER_COMBO(COMPRESSION, HasVertexCompression());
+				SET_DYNAMIC_VERTEX_SHADER(pbr_sg_vs30);
+			}
+			else
+			{
+				DECLARE_DYNAMIC_VERTEX_SHADER(pbr_mrao_vs30);
+				SET_DYNAMIC_VERTEX_SHADER_COMBO(SKINNING, HasSkinning());
+				SET_DYNAMIC_VERTEX_SHADER_COMBO(COMPRESSION, HasVertexCompression());
+				SET_DYNAMIC_VERTEX_SHADER(pbr_mrao_vs30);
+			}
 
 			// Setting up dynamic pixel shader
 			// FIXME: Optimize Dynamic Combos. This is long compiletimes for no Reason
@@ -888,11 +910,11 @@ BEGIN_VS_SHADER(PBR_Model_SD, "PBR shader")
 			//==========================================================================//
 
 			// Setting up static vertex shader
-			DECLARE_STATIC_VERTEX_SHADER(pbr_vs30);
+			DECLARE_STATIC_VERTEX_SHADER(pbr_mrao_vs30);
 			SET_STATIC_VERTEX_SHADER_COMBO(PROJTEX, true); // Don't want to compute Lighting
 			SET_STATIC_VERTEX_SHADER_COMBO(WORLD_NORMAL, true); // Want the Normal
 			SET_STATIC_VERTEX_SHADER_COMBO(WRINKLEMAPS, bWrinkleMapping);
-			SET_STATIC_VERTEX_SHADER(pbr_vs30);
+			SET_STATIC_VERTEX_SHADER(pbr_mrao_vs30);
 
 			DECLARE_STATIC_PIXEL_SHADER(pbr_worldnormal_ps30);
 			SET_STATIC_PIXEL_SHADER_COMBO(PARALLAXOCCLUSION, bHasParallax);
@@ -964,10 +986,10 @@ BEGIN_VS_SHADER(PBR_Model_SD, "PBR shader")
 			//==========================================================================//
 
 			// Setting up dynamic vertex shader
-			DECLARE_DYNAMIC_VERTEX_SHADER(pbr_vs30);
+			DECLARE_DYNAMIC_VERTEX_SHADER(pbr_mrao_vs30);
 			SET_DYNAMIC_VERTEX_SHADER_COMBO(SKINNING, HasSkinning());
 			SET_DYNAMIC_VERTEX_SHADER_COMBO(COMPRESSION, HasVertexCompression());
-			SET_DYNAMIC_VERTEX_SHADER(pbr_vs30);
+			SET_DYNAMIC_VERTEX_SHADER(pbr_mrao_vs30);
 
 			DECLARE_DYNAMIC_PIXEL_SHADER(pbr_worldnormal_ps30);
 			SET_DYNAMIC_PIXEL_SHADER(pbr_worldnormal_ps30);

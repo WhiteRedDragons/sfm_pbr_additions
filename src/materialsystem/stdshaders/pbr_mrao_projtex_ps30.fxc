@@ -20,4 +20,4 @@
 // Always ProjTex from this Shader
 #define PROJTEX 1
 
-#include "pbr_main.h"
+#include "pbr_main_ps.h"

@@ -16,4 +16,4 @@
 // SKIP: ( $PARALLAXOCCLUSION != 0 && $SUBSURFACESCATTERING != 0 )
 // SKIP: ( $DUALLOBE != 0 && $PREMULTIPLIEDALPHA != 0 )
 
-#include "pbr_main.h"
+#include "pbr_main_ps.h"
