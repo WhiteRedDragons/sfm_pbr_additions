@@ -58,7 +58,7 @@ public:
 //==========================================================================//
 // Shader Start
 //==========================================================================//
-BEGIN_VS_SHADER(PBR, "PBR shader")
+BEGIN_VS_SHADER(PBR_Model_SD, "PBR shader")
 
 	// Setting up vmt parameters
 	BEGIN_SHADER_PARAMS
@@ -302,7 +302,7 @@ BEGIN_VS_SHADER(PBR, "PBR shader")
 		}
 
 		// FIXME3: Half of these Flags are unneeded, filter them out
-		if (HasFlag(MATERIAL_VAR_MODEL))
+//		if (HasFlag(MATERIAL_VAR_MODEL))
 		{
 			SetFlag2(MATERIAL_VAR2_SUPPORTS_HW_SKINNING);             // Required for skinning
 			SetFlag2(MATERIAL_VAR2_DIFFUSE_BUMPMAPPED_MODEL);         // Required for dynamic lighting
@@ -312,13 +312,13 @@ BEGIN_VS_SHADER(PBR, "PBR shader")
 			SetFlag2(MATERIAL_VAR2_SUPPORTS_FLASHLIGHT);              // Required for flashlight
 			SetFlag2(MATERIAL_VAR2_USE_FLASHLIGHT);                   // Required for flashlight
 		}
-		else // Brushes and Displacements and also everything else which is wrong
-		{
-			SetFlag2(MATERIAL_VAR2_LIGHTING_LIGHTMAP);                // Required for lightmaps
-			SetFlag2(MATERIAL_VAR2_LIGHTING_BUMPED_LIGHTMAP);         // Required for lightmaps
-			SetFlag2(MATERIAL_VAR2_SUPPORTS_FLASHLIGHT);              // Required for flashlight
-			SetFlag2(MATERIAL_VAR2_USE_FLASHLIGHT);                   // Required for flashlight
-		}
+//		else // Brushes and Displacements and also everything else which is wrong
+//		{
+//			SetFlag2(MATERIAL_VAR2_LIGHTING_LIGHTMAP);                // Required for lightmaps
+//			SetFlag2(MATERIAL_VAR2_LIGHTING_BUMPED_LIGHTMAP);         // Required for lightmaps
+//			SetFlag2(MATERIAL_VAR2_SUPPORTS_FLASHLIGHT);              // Required for flashlight
+//			SetFlag2(MATERIAL_VAR2_USE_FLASHLIGHT);                   // Required for flashlight
+//		}
 
 		// SFM Shenanigans presumably
 		SetFlag2(MATERIAL_VAR2_USE_GBUFFER0);
