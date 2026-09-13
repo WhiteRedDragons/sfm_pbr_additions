@@ -82,7 +82,7 @@ void InitProceduralTextures(IMaterialSystem* pMatSys)
 			case SKIN_SSSPREINTEGRATION_LUT:
 			{
 				g_ProceduralTextures[SKIN_SSSPREINTEGRATION_LUT] = pMatSys->CreateProceduralTexture(
-					"LUT_SSSPreintegration", TEXTURE_GROUP_OTHER, 256, 256, IMAGE_FORMAT_RGB888, TEXTUREFLAGS_NOMIP | TEXTUREFLAGS_NOLOD);
+					"LUT_SSSPreintegration", TEXTURE_GROUP_OTHER, 256, 256, IMAGE_FORMAT_RGB888, TEXTUREFLAGS_NOMIP | TEXTUREFLAGS_NOLOD | TEXTUREFLAGS_CLAMPS | TEXTUREFLAGS_CLAMPT);
 
 				g_ProceduralTextures[SKIN_SSSPREINTEGRATION_LUT]->SetTextureRegenerator(&g_TextureGeneraetor_SkinPreintegration);
 				g_ProceduralTextures[SKIN_SSSPREINTEGRATION_LUT]->Download();
