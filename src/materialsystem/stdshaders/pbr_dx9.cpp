@@ -65,50 +65,50 @@ BEGIN_VS_SHADER(PBR_Model_SD, "PBR shader")
 	BEGIN_SHADER_PARAMS
 
 		// Metallic/Roughness
-		SHADER_PARAM(BaseColor,					SHADER_PARAM_TYPE_TEXTURE, "", "")
-		SHADER_PARAM(MRAOTexture,				SHADER_PARAM_TYPE_TEXTURE, "", "")
+		SHADER_PARAM(BaseColor,					SHADER_PARAM_TYPE_TEXTURE, "", "For use with the Metallic/Roughness Workflow.")
+		SHADER_PARAM(MRAOTexture,				SHADER_PARAM_TYPE_TEXTURE, "", "For use with the Metallic/Roughness Workflow.")
 
 		// Specular/Glossiness
-		SHADER_PARAM(Diffuse,					SHADER_PARAM_TYPE_TEXTURE, "", "")
-		SHADER_PARAM(Specular,					SHADER_PARAM_TYPE_TEXTURE, "", "")
+		SHADER_PARAM(Diffuse,					SHADER_PARAM_TYPE_TEXTURE, "", "For use with the Specular/Glossiness Workflow.\nUse this instead of $BaseColor to enable Specular/Glossiness.")
+		SHADER_PARAM(Specular,					SHADER_PARAM_TYPE_TEXTURE, "", "For use with the Specular/Glossiness Workflow.\nUse this instead of $MRAOTexture to enable Specular/Glossiness.")
 
 		// Will store the Value determined in Param Init on this Parameter
-		SHADER_PARAM(SpecularGlossiness,		SHADER_PARAM_TYPE_BOOL, "", "(Internal Parameter)")
+		SHADER_PARAM(SpecularGlossiness,		SHADER_PARAM_TYPE_BOOL, "", "(Internal Parameter) Keeps track of whether to use M/R or S/G.")
 
 		// Proper Terminology
-		SHADER_PARAM(BumpMap,					SHADER_PARAM_TYPE_TEXTURE, "", "") // Required so we can receive Lighting
-		SHADER_PARAM(NormalMap,					SHADER_PARAM_TYPE_TEXTURE, "", "")
+		SHADER_PARAM(BumpMap,					SHADER_PARAM_TYPE_TEXTURE, "", "Fallback Parameter. Use $NormalMap instead.") // Required so we can receive Lighting
+		SHADER_PARAM(NormalMap,					SHADER_PARAM_TYPE_TEXTURE, "", "[RGB] XYZ Direction Vector.\n[A] Height Map for $Parallax")
 
 		// Separate Parameters so for a OpenGL Normal you only need $..FlipG
-		SHADER_PARAM(NormalMap_FlipR,			SHADER_PARAM_TYPE_BOOL, "", "")
-		SHADER_PARAM(NormalMap_FlipG,			SHADER_PARAM_TYPE_BOOL, "", "")
-		SHADER_PARAM(NormalMap_FlipB,			SHADER_PARAM_TYPE_BOOL, "", "")
-		SHADER_PARAM(NormalMapFactor,			SHADER_PARAM_TYPE_FLOAT, "", "")
+		SHADER_PARAM(NormalMap_FlipR,			SHADER_PARAM_TYPE_BOOL, "", "Flips the n Channel of the $NormalMap.")
+		SHADER_PARAM(NormalMap_FlipG,			SHADER_PARAM_TYPE_BOOL, "", "Flips the n Channel of the $NormalMap. Useful for Normal Maps in the OpenGL Format.")
+		SHADER_PARAM(NormalMap_FlipB,			SHADER_PARAM_TYPE_BOOL, "", "Flips the n Channel of the $NormalMap.")
+		SHADER_PARAM(NormalMapFactor,			SHADER_PARAM_TYPE_FLOAT, "", "0.0 == Flat, 1.0 == Bumped.")
 
 		SHADER_PARAM(AmbientOcclusion,			SHADER_PARAM_TYPE_FLOAT, "", "")
 
-		SHADER_PARAM(BumpFrame,					SHADER_PARAM_TYPE_INTEGER, "0", "Frame number for $bumpmap")
-		SHADER_PARAM(Parallax,					SHADER_PARAM_TYPE_BOOL, "0", "Use Parallax Occlusion Mapping.")
-		SHADER_PARAM(ParallaxDepth,				SHADER_PARAM_TYPE_FLOAT, "0.0030", "Depth of the Parallax Map")
-		SHADER_PARAM(ParallaxCenter,			SHADER_PARAM_TYPE_FLOAT, "0.5", "Center depth of the Parallax Map")
-		SHADER_PARAM(SpecularFactor,			SHADER_PARAM_TYPE_FLOAT, "1.0", "Specular factor" )
-		SHADER_PARAM(Compress,					SHADER_PARAM_TYPE_TEXTURE, "", "Compression wrinklemap")
-		SHADER_PARAM(BumpCompress,				SHADER_PARAM_TYPE_TEXTURE, "", "Stretch bumpmap" )
-		SHADER_PARAM(Stretch,					SHADER_PARAM_TYPE_TEXTURE, "", "Stretch wrinklemap")
-		SHADER_PARAM(BumpStretch,				SHADER_PARAM_TYPE_TEXTURE, "", "Compression bumpmap" )
+		SHADER_PARAM(BumpFrame,					SHADER_PARAM_TYPE_INTEGER, "", "Frame Number for $BumpMap/$NormalMap.")
+		SHADER_PARAM(Parallax,					SHADER_PARAM_TYPE_BOOL, "", "Enables Parallax Mapping.")
+		SHADER_PARAM(ParallaxDepth,				SHADER_PARAM_TYPE_FLOAT, "", "Maximum Distance to Parallax.")
+		SHADER_PARAM(ParallaxCenter,			SHADER_PARAM_TYPE_FLOAT, "", "Center Depth of the Height Map.")
+		SHADER_PARAM(SpecularFactor,			SHADER_PARAM_TYPE_FLOAT, "", "~Unused")
+		SHADER_PARAM(Compress,					SHADER_PARAM_TYPE_TEXTURE, "", "See VDC for more Information. Does not work with $Parallax.")
+		SHADER_PARAM(BumpCompress,				SHADER_PARAM_TYPE_TEXTURE, "", "See VDC for more Information. Does not work with $Parallax." )
+		SHADER_PARAM(Stretch,					SHADER_PARAM_TYPE_TEXTURE, "", "See VDC for more Information. Does not work with $Parallax.")
+		SHADER_PARAM(BumpStretch,				SHADER_PARAM_TYPE_TEXTURE, "", "See VDC for more Information. Does not work with $Parallax." )
 
-		SHADER_PARAM(MRAOMultiplier,			SHADER_PARAM_TYPE_VEC3, "", "")
-		SHADER_PARAM(MRAOBias,					SHADER_PARAM_TYPE_VEC3, "", "")
-		SHADER_PARAM(MRAOExponent,				SHADER_PARAM_TYPE_VEC3, "", "")
-		SHADER_PARAM(MicroShadowBias,			SHADER_PARAM_TYPE_FLOAT, "", "")
+		SHADER_PARAM(MRAOMultiplier,			SHADER_PARAM_TYPE_VEC3, "", "Multiplier for M, R, and AO.\nMRAO * Multiplier.")
+		SHADER_PARAM(MRAOBias,					SHADER_PARAM_TYPE_VEC3, "", "Multiplier for M, R, and AO.\nMRAO + Bias.")
+		SHADER_PARAM(MRAOExponent,				SHADER_PARAM_TYPE_VEC3, "", "Multiplier for M, R, and AO.\nMRAO ^ Exponent.")
+		SHADER_PARAM(MicroShadowBias,			SHADER_PARAM_TYPE_FLOAT, "", "Positive Values increase, negative Values decrease the Strength of Microshadows.\nGets added to pbr_microshadows_globalstrength.")
 
-		SHADER_PARAM(DualLobe,					SHADER_PARAM_TYPE_BOOL, "", "")
-		SHADER_PARAM(DualLobe_RoughnessBias,	SHADER_PARAM_TYPE_FLOAT, "", "")
-		SHADER_PARAM(DualLobe_LerpFactor,		SHADER_PARAM_TYPE_FLOAT, "", "")
+		SHADER_PARAM(DualLobe,					SHADER_PARAM_TYPE_BOOL, "", "Renders a second Specular Lobe. Incompatible with $PremultipliedAlpha.")
+		SHADER_PARAM(DualLobe_RoughnessBias,	SHADER_PARAM_TYPE_FLOAT, "", "Biases the existing Roughness Values up/down (+/-). Result is used for the the second Specular Lobe.")
+		SHADER_PARAM(DualLobe_LerpFactor,		SHADER_PARAM_TYPE_FLOAT, "", "How much to apply the second Lobe. 1.0 == 100% Opacity for the Second Specular Lobe.")
 
 		SHADER_PARAM(PremultipliedAlpha,		SHADER_PARAM_TYPE_BOOL, "", "")
 
-		SHADER_PARAM(SSS_ControlTexture,		SHADER_PARAM_TYPE_TEXTURE, "", "Subsurface Scattering Data\n[R] Thickness.\n[G] Curvature.")
+		SHADER_PARAM(SSS_ControlTexture,		SHADER_PARAM_TYPE_TEXTURE, "", "Enables SubSurfaceScattering. Does not work with $Parallax.\n[R] Thickness.\n[G] Curvature.")
 		SHADER_PARAM(SSS_ThicknessFlip,			SHADER_PARAM_TYPE_BOOL, "", "Flips the Thickness Texture from $SSSControlTexture.")
 		SHADER_PARAM(SSS_ThicknessExponent,		SHADER_PARAM_TYPE_FLOAT, "", "Exponent Factor for the Thickness Texture.")
 		SHADER_PARAM(SSS_CurvatureFlip,			SHADER_PARAM_TYPE_BOOL, "", "Flips the Curvature texture from $SSSControlTexture.")
@@ -118,13 +118,13 @@ BEGIN_VS_SHADER(PBR_Model_SD, "PBR shader")
 		Declare_EmissiveBlendParameters()
 
 		// These are only for backwards Compatibility, they will not be expanded upon.
-		SHADER_PARAM(EmissionTexture,			SHADER_PARAM_TYPE_TEXTURE, "", "")
-		SHADER_PARAM(EmissionTextureFrame,		SHADER_PARAM_TYPE_INTEGER, "", "")
-		SHADER_PARAM(EmissionTextureTransform,	SHADER_PARAM_TYPE_MATRIX, "", "")
-		SHADER_PARAM(EmissionTextureScale,		SHADER_PARAM_TYPE_VEC2,	"", "")
-		SHADER_PARAM(EmissionTint,				SHADER_PARAM_TYPE_COLOR, "", "")
-		SHADER_PARAM(EmissionFactor,			SHADER_PARAM_TYPE_FLOAT, "", "")
-		SHADER_PARAM(EmissionBlendMode,		SHADER_PARAM_TYPE_INTEGER, "", "")
+		SHADER_PARAM(EmissionTexture,			SHADER_PARAM_TYPE_TEXTURE, "", "Fallback Parameter for old Materials.\nDon't use this on new Materials.")
+		SHADER_PARAM(EmissionTextureFrame,		SHADER_PARAM_TYPE_INTEGER, "", "Fallback Parameter for old Materials.\nDon't use this on new Materials.")
+		SHADER_PARAM(EmissionTextureTransform,	SHADER_PARAM_TYPE_MATRIX, "", "Fallback Parameter for old Materials.\nDon't use this on new Materials.")
+		SHADER_PARAM(EmissionTextureScale,		SHADER_PARAM_TYPE_VEC2,	"",	"Fallback Parameter for old Materials.\nDon't use this on new Materials.")
+		SHADER_PARAM(EmissionTint,				SHADER_PARAM_TYPE_COLOR, "", "Fallback Parameter for old Materials.\nDon't use this on new Materials.")
+		SHADER_PARAM(EmissionFactor,			SHADER_PARAM_TYPE_FLOAT, "", "Fallback Parameter for old Materials.\nDon't use this on new Materials.")
+		SHADER_PARAM(EmissionBlendMode,			SHADER_PARAM_TYPE_INTEGER, "", "Fallback Parameter for old Materials.\nDon't use this on new Materials.")
 	END_SHADER_PARAMS
 
 	void PBR_SetupEmissiveBlendVars(EmissiveBlend_Vars_t& EmissiveVars)
