@@ -331,7 +331,7 @@ BEGIN_VS_SHADER(PBR_Model_SD, "PBR shader")
 
 		EmissiveBlend_Vars_t EmissiveVars;
 		PBR_SetupEmissiveBlendVars(EmissiveVars);
-		EmissiveBlend_Init_Params(this, EmissiveVars);
+		EmissiveBlend_Shader_Init(this, EmissiveVars);
 
 		//==========================================================================//
 		// Handle backwards-compatibility with $EmissionTexture
